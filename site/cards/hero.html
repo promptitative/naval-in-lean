@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="hero-card">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<meta name="robots" content="noindex">
+<title>Naval in Lean: the book as marks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&amp;display=block">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<div class="frame">
+  <div class="hero-title">
+    <h1>Naval in Lean</h1>
+    <p><cite>The Almanack of Naval Ravikant</cite> examined in Lean 4.</p>
+  </div>
+  <p class="hero-sub">All <span data-stat="claims">101</span> entries in book order. Each mark represents one entry in the ledger.</p>
+  <div class="hero-legend"><div id="legend"></div></div>
+  <div class="hero-book"><div id="book"></div></div>
+  <div class="hero-foot">
+    <span><span data-stat="theorems">70</span> theorems · <span data-stat="lines">1,500</span> lines of Lean · 0 <code>sorry</code> · <span data-stat="flaws">7</span> inference gaps</span>
+    <span class="url">promptitative.github.io/naval-in-lean</span>
+  </div>
+</div>
+<script src="../data/bundle.js"></script>
+<script src="../js/viz.js"></script>
+<script>
+  (function () {
+    var D = window.NavalBook, m = D.meta;
+    var map = { claims: m.claims, checked: m.claims - m.verdicts.premise, premises: m.verdicts.premise, lines: m.lines, theorems: m.theorems, flaws: m.flaws, major: m.major };
+    document.querySelectorAll("[data-stat]").forEach(function (n) { n.textContent = Number(map[n.dataset.stat]).toLocaleString("en-US"); });
+    NavalBookViz.renderBook(document.getElementById("book"), D, {});
+    NavalBookViz.renderLegend(document.getElementById("legend"), D, {});
+  })();
+</script>
+</body>
+</html>

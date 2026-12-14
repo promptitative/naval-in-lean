@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<meta name="robots" content="noindex">
+<title>Naval in Lean: launch card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&amp;display=block">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<div class="frame">
+  <div class="launch-top">
+    <div>
+      <h1 class="launch-name">Naval in Lean</h1>
+      <p class="launch-line"><cite>The Almanack of Naval Ravikant</cite><br>examined in Lean 4.</p>
+      <p class="caption launch-caption">BOOK 03  /  PROMPTITATIVE</p>
+    </div>
+    <div class="launch-stats">
+      <span class="n" data-stat="claims">101</span><span class="l">ledger entries</span>
+      <span class="n" data-stat="checked">62</span><span class="l">checked</span>
+      <span class="n" data-stat="premises">39</span><span class="l">premises</span>
+      <span class="n" data-stat="theorems">70</span><span class="l">theorems</span>
+      <span class="n flaw" data-stat="flaws">7</span><span class="l flaw">inference gaps</span>
+    </div>
+  </div>
+  <div class="card-book"><div id="book"></div></div>
+  <div class="card-foot">
+    <div id="legend"></div>
+    <span class="url">promptitative.github.io/naval-in-lean</span>
+  </div>
+</div>
+<script src="../data/bundle.js"></script>
+<script src="../js/viz.js"></script>
+<script>
+  (function () {
+    var D = window.NavalBook, m = D.meta;
+    var map = { claims: m.claims, checked: m.claims - m.verdicts.premise, premises: m.verdicts.premise, lines: m.lines, theorems: m.theorems, flaws: m.flaws, major: m.major };
+    document.querySelectorAll("[data-stat]").forEach(function (n) { n.textContent = Number(map[n.dataset.stat]).toLocaleString("en-US"); });
+    NavalBookViz.renderBook(document.getElementById("book"), D, {});
+    NavalBookViz.renderLegend(document.getElementById("legend"), D, { compact: true, counts: false });
+  })();
+</script>
+</body>
+</html>

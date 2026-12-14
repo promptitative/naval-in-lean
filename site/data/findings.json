@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ch04.hourly-rate",
+    "group": "Six gaps in the reasoning",
+    "where": "Part I · Prioritize and Focus",
+    "title": "The $5,000/hr outsourcing trap",
+    "says": "Naval advises setting an absurdly high aspirational hourly rate—even before you have money ($5,000/hr when his real rate in hindsight was $1,000/hr)—and outsourcing any task costing less than that rate.",
+    "check": "Every task between your real value and your aspirational rate loses money.",
+    "why": "Using Naval’s own figures ($1,000/hr realized vs. $5,000/hr aspirational), paying $2,000 to outsource a 1-hour task obeys the rule while burning $1,000 net. Even crediting expected equity upside into your true freed-hour value v, any recurring task priced between v and asp drains a finite bankroll in finitely many hours.",
+    "fix": "The unique outsourcing cutoff that accepts every net-positive task and rejects every net-negative one is T = v, your actual expected marginal value of the freed hour. Psychologically an inflated rate helps you ignore petty tasks; financially it is a bad trigger to spend."
+  },
+  {
+    "id": "ch05.judgment-ten-percent",
+    "group": "Six gaps in the reasoning",
+    "where": "Part I · Learn the Skills of Decision-Making",
+    "title": "10% better judgment on $1B ≠ $100M",
+    "says": "To show how leverage amplifies judgment, Naval says that managing $1 billion and being right 10 percent more often (80% vs. 70%) creates $100 million of value on a judgment call.",
+    "check": "That math requires a 100% payoff swing on the entire $1B.",
+    "why": "Expected value gain equals (accuracy edge) × (right payoff minus wrong payoff). Multiplying 10% directly by $1B silently assumes a $1,000M spread between being right and wrong (such as +100% vs. 0%, or +50% vs. −50%). At a +20% vs. 0% spread, being right 10% more often creates $20M, not $100M.",
+    "fix": "Expected value added is (p₂ − p₁) × (vRight − vWrong). Naval’s qualitative leverage insight holds once the accuracy gain is multiplied by the actual spread at risk rather than headline assets under management."
+  },
+  {
+    "id": "ch04.status-put-down",
+    "group": "Six gaps in the reasoning",
+    "where": "Part I · Prioritize and Focus",
+    "title": "Zero-sum rank ≠ putting anyone down",
+    "says": "After proving status is hierarchical (and citing sports as a status game), Naval concludes that to win at a status game, you have to put somebody else down.",
+    "check": "Two runners can both get faster while swapping places.",
+    "why": "Lean proves Naval’s first step: in any strict ranking of n players, moving up strictly forces someone else’s rank down (rank_zero_sum). But rank displacement is not sabotage. If Runner A improves from 80 to 95 while Runner B improves from 90 to 92, both perform better and nobody was attacked.",
+    "fix": "Overtaking a rival in a score-induced hierarchy requires either raising your own score past theirs or lowering theirs. Putting them down is forced only when you cannot improve your own score above theirs."
+  },
+  {
+    "id": "ch01.redefine-best",
+    "group": "Six gaps in the reasoning",
+    "where": "Part I · Find and Build Specific Knowledge",
+    "title": "Best in a niche of zero buyers",
+    "says": "Naval writes that the internet lets any niche interest scale out as long as you are the best at it, and advises redefining what you do until you are the best in the world.",
+    "check": "Narrowing cuts competitors to 1, and can cut demand to zero.",
+    "why": "Every narrowing step can lower both competition and addressable buyers: say competitors drop 100 → 10 → 1 while buyers drop 1,000 → 50 → 5 against a scale floor of 100. Reaching #1 is trivially guaranteed (everyone is #1 at being themselves); surviving with scalable demand is not.",
+    "fix": "Let kComp be the first step where competitors reach 1 and kDem the last step where demand meets your scale target. A viable #1 niche exists if and only if kComp ≤ kDem. Naval adds the demand condition elsewhere in the chapter, but the standalone redefinition rule omits it."
+  },
+  {
+    "id": "ch01.train-replace",
+    "group": "Six gaps in the reasoning",
+    "where": "Part I · Find a Position of Leverage",
+    "title": "Trainable does not mean cheaply replaceable",
+    "says": "Naval argues that if society can train other people to do what you do, it can replace you and does not have to pay you a lot.",
+    "check": "High training cost protects high wages even for trainable skills.",
+    "why": "Compare keeping an incumbent over a hiring horizon against paying training cost plus an entry wage (say 4 years at $200 vs. $600 training plus 4 years at $100). Even when the skill is 100% trainable—like surgery or long apprenticeships—replacement loses money and training bottlenecks keep supply below demand.",
+    "fix": "Training a replacement beats paying the incumbent iff trainCost < horizon × (wage − wBase), giving incumbents a replacement-proof rent up to trainCost / horizon. Notably, Naval’s 2008 Life Formulas included the missing word: skills society cannot yet easily train."
+  },
+  {
+    "id": "ch07.success-dissatisfaction",
+    "group": "Six gaps in the reasoning",
+    "where": "Part II · Success Does Not Earn Happiness",
+    "title": "Satisfaction vs. success: a missing third route",
+    "says": "Part II poses a stark choice: happiness is being satisfied with what you have, success comes from dissatisfaction—choose.",
+    "check": "Naval’s own highest-earning year came from play, not angst.",
+    "why": "In Part I, Naval reports that the year he generated the most wealth was the year he worked the least hard and did things purely for the fun of it. Once intrinsic play can drive success alongside dissatisfaction, being satisfied no longer rules out being successful.",
+    "fix": "Under happy ↔ satisfied and successful ↔ (¬satisfied ∨ play), happiness and success exclude each other if and only if satisfaction and intrinsic play never coexist. The forced binary holds only for anxiety-driven striving."
+  },
+  {
+    "id": "x.undecided-conflict",
+    "group": "Across the book",
+    "where": "Part I · Building Judgment (adjacent sections)",
+    "title": "Say no vs. run uphill",
+    "says": "Back-to-back sections give two tie-breakers: if you cannot decide, the answer is no; if you are evenly split on a difficult decision, take the path more painful in the short term.",
+    "check": "On an evenly split hard 'yes', the two rules contradict.",
+    "why": "Lean encodes both rules explicitly and proves they agree if and only if saying yes is no more painful in the short term than saying no. Whenever saying yes hurts more right now—like quitting a comfortable job to start a company—no single unscoped rule can obey both.",
+    "fix": "Scope 'if you cannot decide, say no' to multi-year lock-ins with abundant outside options (Naval’s own examples: marriage, job, city) and 'run uphill' to short-term effort tradeoffs (workouts, hard books). One scoped policy obeys both."
+  },
+  {
+    "id": "x.taught-vs-apprentice",
+    "group": "Across the book",
+    "where": "Part I · Specific Knowledge",
+    "title": "Untrainable in class, learnable by doing",
+    "says": "Naval says specific knowledge cannot be trained for or taught—yet also says it is taught through apprenticeships and that door-to-door sales trains you very quickly.",
+    "check": "Scarcity comes from training friction, not literal unlearnability.",
+    "why": "Lean exhibits a concrete skill that is learnable through practice (learnable = true) while keeping apprenticeship slots below demand (10 < 100) and training cost above the multi-year wage differential.",
+    "fix": "Separating mass classroom schooling from high-friction apprenticeship reconciles both passages without contradiction."
+  },
+  {
+    "id": "x.wealth-happiness-shift",
+    "group": "Across the book",
+    "where": "Life Formulas (2008) & Learning Happiness",
+    "title": "Does wealth add to happiness?",
+    "says": "Life Formulas I writes Happiness = Health + Wealth + Good Relationships. Later chapters say money removes obstacles to happiness but will not make you happy.",
+    "check": "A burn-rate ceiling reconciles both models.",
+    "why": "Replacing linear wealth with min(wealth, burn) makes happiness strictly increasing in wealth while money problems remain (below burn) and completely flat for every wealth level at or above burn.",
+    "fix": "Both descriptions fit a single piecewise model—and the book itself spans a decade of evolving notes from 2008 through 2020."
+  }
+]

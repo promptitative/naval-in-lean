@@ -1,0 +1,31 @@
+{
+  "repo": "https://github.com/promptitative/naval-in-lean",
+  "claims": 98,
+  "theorems": 54,
+  "lines": 1693,
+  "flaws": 6,
+  "minor": 0,
+  "major": 6,
+  "verdicts": {
+    "proved": 24,
+    "witnessed": 10,
+    "computed": 8,
+    "repaired": 6,
+    "refuted": 0,
+    "premise": 50
+  },
+  "chapters": {
+    "0": "Tweetstorm overview",
+    "1": "Wealth & specific knowledge",
+    "2": "Compounding, accountability & equity",
+    "3": "Leverage & paid for judgment",
+    "4": "Focus, status games & luck",
+    "5": "Clear thinking & decisions",
+    "6": "Mental models & reading",
+    "7": "Learning happiness",
+    "8": "Saving yourself",
+    "9": "Philosophy & life formulas",
+    "10": "Across the book"
+  },
+  "lean": "4.36.0"
+}

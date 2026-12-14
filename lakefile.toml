@@ -1,0 +1,21 @@
+name = "NavalInLean"
+defaultTargets = ["NavalInLean", "Audit"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "NavalInLean"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_exe]]
+name = "report"
+root = "Report"

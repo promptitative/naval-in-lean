@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval in Lean · The Almanack of Naval Ravikant</title>
+<meta name="description" content="An audit of The Almanack of Naval Ravikant in Lean 4. Explore checked arguments, arithmetic, counterexamples, repairs and cross-chapter reconciliations.">
+<link rel="canonical" href="https://promptitative.github.io/naval-in-lean/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Naval in Lean">
+<meta property="og:title" content="Naval in Lean · The Almanack of Naval Ravikant">
+<meta property="og:description" content="An audit of The Almanack of Naval Ravikant in Lean 4. Explore counterexamples, repairs, exact compounding arithmetic and interactive models.">
+<meta property="og:url" content="https://promptitative.github.io/naval-in-lean/">
+<meta property="og:image" content="https://promptitative.github.io/naval-in-lean/img/card.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The Almanack of Naval Ravikant in Lean 4. A map of the assumptions and formal checks across the book.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Naval in Lean · The Almanack of Naval Ravikant">
+<meta name="twitter:description" content="An audit of The Almanack of Naval Ravikant in Lean 4. Explore counterexamples, repairs and interactive models.">
+<meta name="twitter:image" content="https://promptitative.github.io/naval-in-lean/img/card.png">
+<meta name="twitter:image:alt" content="The Almanack of Naval Ravikant in Lean 4. A map of the assumptions and formal checks across the book.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#main" aria-label="Naval in Lean, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" style="fill: var(--ink)"/><path d="M8 7v18M15 7v18" stroke="var(--paper)" stroke-width="4"/><path d="M23 7v18" stroke="var(--k-major)" stroke-width="4"/></svg>
+      <span>Naval in Lean</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#findings">Findings</a>
+      <a href="#claims">Ledger</a>
+      <a href="#method">Method</a>
+      <a href="#limits">Limits</a>
+      <a href="https://github.com/promptitative/naval-in-lean">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-head">
+      <h1 id="title">Naval in Lean</h1>
+      <p class="lede">A close reading of <cite>The Almanack of Naval Ravikant</cite> with proofs in Lean 4.</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div class="stat"><dt>ledger entries</dt><dd data-stat="claims">0</dd></div>
+      <div class="stat"><dt>checked entries</dt><dd data-stat="checked">0</dd></div>
+      <div class="stat"><dt>premises</dt><dd data-verdict="premise">0</dd></div>
+      <div class="stat"><dt><code>sorry</code><span class="sub">unproved steps</span></dt><dd>0</dd></div>
+      <div class="stat stat-flaws"><dt>inference gaps<span class="sub"><span data-stat="major">0</span> major, <span data-stat="minor">0</span> minor</span></dt><dd data-stat="flaws">0</dd></div>
+    </dl>
+  </section>
+
+  <section class="viz wrap" aria-labelledby="viz-title">
+    <div class="viz-head">
+      <div>
+        <h2 class="viz-title" id="viz-title">The whole book at a glance</h2>
+        <p class="viz-sub">Each mark opens an entry. Short gray marks are premises recorded without a proof.</p>
+      </div>
+      <div id="legend" role="group" aria-label="Legend"></div>
+    </div>
+    <div id="book" role="group" aria-label="Ledger entries in book order. Use the arrow keys to move between claims and Enter to open one."></div>
+    <div class="panel" id="panel" aria-live="polite">
+      <p class="panel-hint">Start with <a href="#f=ch04.hourly-rate">the $5,000 aspirational hourly rate</a> or <a href="#f=ch05.judgment-ten-percent">the $1B judgment call</a>, or select any mark to read its interpretation and Lean source.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="findings" aria-labelledby="findings-title">
+    <div class="section-head">
+      <span class="idx" aria-hidden="true">001</span>
+      <h2 id="findings-title">What we found</h2>
+      <p class="section-lede">Where Naval’s arguments need an explicit assumption, where the arithmetic checks out, and how adjacent heuristics reconcile. Each card links straight to the Lean proof.</p>
+    </div>
+    <div class="findings">
+      <nav class="flist" id="flist" aria-label="Findings"></nav>
+      <article class="fcard" id="fcard" tabindex="-1"></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="claims" aria-labelledby="claims-title">
+    <div class="section-head">
+      <span class="idx" aria-hidden="true">010</span>
+      <h2 id="claims-title">Ledger</h2>
+      <p class="section-lede">Search the aphorisms, models and formulas across wealth, judgment, happiness and philosophy. Open a row to see the reading behind its verdict.</p>
+    </div>
+    <form class="filters" id="filters" role="search" aria-label="Filter claims">
+      <label class="field">Section
+        <select id="f-chapter"><option value="all">All sections</option></select>
+      </label>
+      <label class="field">Verdict
+        <select id="f-verdict"><option value="all">All verdicts</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="f-flaws"> Gaps only</label>
+      <label class="check"><input type="checkbox" id="f-minor" checked> Include minor gaps</label>
+      <label class="field field-q">Search
+        <input type="search" id="f-q" placeholder="A word, a phrase or a claim id" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="btn-plain" type="reset">Clear filters</button>
+    </form>
+    <p class="count" id="count" aria-live="polite">Entries</p>
+    <ol class="claims" id="claims-list"></ol>
+    <button class="btn-plain more" id="more" type="button" hidden>Show more claims</button>
+  </section>
+
+  <section class="section wrap" id="method" aria-labelledby="method-title">
+    <div class="section-head">
+      <span class="idx" aria-hidden="true">011</span>
+      <h2 id="method-title">How it works</h2>
+      <p class="section-lede">The Almanack compiles Naval Ravikant’s tweets, podcasts and essays (edited by Eric Jorgenson). We read each claim alongside its surrounding qualifications and check the formal structure in Lean 4.</p>
+    </div>
+    <div class="verdicts">
+      <div class="verdict">
+        <div class="verdict-head"><i class="m k-proved" aria-hidden="true"></i><h3>proved</h3><span class="num" data-verdict="proved">0</span></div>
+        <p>The statement follows from the assumptions specified in its Lean file.</p>
+      </div>
+      <div class="verdict">
+        <div class="verdict-head"><i class="m k-computed" aria-hidden="true"></i><h3>computed</h3><span class="num" data-verdict="computed">0</span></div>
+        <p>Exact arithmetic on figures printed in the book (for example, 30% annual compounding over 30 years).</p>
+      </div>
+      <div class="verdict">
+        <div class="verdict-head"><i class="m k-witnessed" aria-hidden="true"></i><h3>witnessed</h3><span class="num" data-verdict="witnessed">0</span></div>
+        <p>Lean is shown a concrete model in which the statement holds—showing coherence or compatibility, not empirical truth.</p>
+      </div>
+      <div class="verdict">
+        <div class="verdict-head"><span class="pair" aria-hidden="true"><i class="m k-major"></i><i class="m k-minor"></i></span><h3>repaired</h3><span class="num" data-verdict="repaired">0</span></div>
+        <p>Lean checks a counterexample to the stated inference and a proof of an alternative with explicit conditions.</p>
+      </div>
+      <div class="verdict">
+        <div class="verdict-head"><i class="m k-none" aria-hidden="true"></i><h3>refuted</h3><span class="num" data-verdict="refuted">0</span></div>
+        <p>A counterexample without a proposed repair. Every gap in this audit carries a proved repair.</p>
+      </div>
+      <div class="verdict">
+        <div class="verdict-head"><i class="m k-premise" aria-hidden="true"></i><h3>premise</h3><span class="num" data-verdict="premise">0</span></div>
+        <p>Empirical observations, psychological claims and personal advice recorded in words with no proof assigned.</p>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <div>
+        <div class="method-block">
+          <h3>A verdict carries its proof</h3>
+          <p>Each checked entry carries a proposition and a Lean proof term of the matching type. A repair requires both a counterexample and a proof of the qualified alternative. Premises leave the proposition absent.</p>
+          <pre class="lean" id="verdict-code"><code>inductive Verdict : Option Prop → Type
+  | proved {P : Prop} (h : P) : Verdict (some P)
+  | witnessed {P : Prop} (h : P) : Verdict (some P)
+  | computed {P : Prop} (h : P) : Verdict (some P)
+  | refuted {P : Prop} (h : ¬P) : Verdict (some P)
+  | repaired {P : Prop} (Q : Prop) (h : ¬P) (fix : Q) : Verdict (some P)
+  | premise : Verdict none</code></pre>
+          <p class="lean-src">NavalInLean/Core.lean</p>
+        </div>
+      </div>
+      <div>
+        <div class="method-block">
+          <h3>How we treated aphorisms</h3>
+          <p>Naval’s tweets are compressed maxims drawn from years of conversations. We read each aphorism alongside its interview explanation in the book and separated conversational hyperbole (such as reading percentiles) from structural claims.</p>
+        </div>
+        <div class="method-block">
+          <h3>Two independent readings</h3>
+          <p>Two independent AI referees checked every proposed gap against the text and audited the Lean proofs for tautologies or unfair readings. Overclaims were dropped or tightened before publication.</p>
+        </div>
+        <div class="method-block">
+          <h3>Check it yourself</h3>
+          <p>Lean 4.36.0 with Mathlib. The whole ledger depends only on Lean’s three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+          <pre class="lean"><code>lake exe cache get   <span class="cm"># Mathlib binaries, first time only</span>
+lake build           <span class="cm"># checks every proof</span>
+./tools/audit.sh     <span class="cm"># fails on sorry or extra axioms</span>
+lake exe report      <span class="cm"># rewrites REPORT.md from the ledger</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="section-head">
+      <span class="idx" aria-hidden="true">100</span>
+      <h2 id="limits-title">Limits</h2>
+      <p class="section-lede">A formalization is only as good as its readings. Here is what the checks do not cover.</p>
+    </div>
+    <div class="limits">
+      <div class="limit">
+        <h3>Readings are interpretations</h3>
+        <p>Each entry states how the book’s words were turned into logic. That is where a reader can disagree. Major gaps concern a stated economic or decision rule; minor gaps concern notation slips.</p>
+      </div>
+      <div class="limit">
+        <h3>Premises need evidence</h3>
+        <p><span data-verdict="premise">0</span> entries, about <span id="premise-share">0%</span> of the ledger, are advice, psychology or career observations that logic cannot verify. They are recorded plainly as assumptions.</p>
+      </div>
+      <div class="limit">
+        <h3>Compiled across a decade</h3>
+        <p>Eric Jorgenson’s disclaimer notes the book edits tweets and transcripts from 2008 through 2020. Where views evolved over time (such as wealth and happiness), we record the shift explicitly rather than treating it as a contradiction.</p>
+      </div>
+      <div class="limit">
+        <h3>Claims are paraphrased</h3>
+        <p>Each claim is a paraphrase quoting at most a short phrase. The book itself is freely available at <a href="https://www.navalmanack.com/">navalmanack.com</a> and is not included here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p>A Lean audit by <a href="https://promptitative.com/">promptitative</a>.</p>
+      <p>Code and data under the <a href="https://github.com/promptitative/naval-in-lean/blob/main/LICENSE">MIT licence</a>. Not affiliated with Naval Ravikant or Eric Jorgenson.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/promptitative/naval-in-lean">Source on GitHub</a> · <a href="https://github.com/promptitative/naval-in-lean/blob/main/REPORT.md">Full report</a> · <a href="https://promptitative.com/">All books</a></p>
+      <p class="bits" aria-hidden="true">Book 03 · promptitative</p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="data/bundle.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
